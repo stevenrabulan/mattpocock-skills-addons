@@ -24,7 +24,7 @@ npx skills add stevenrabulan/mattpocock-skills-addons
 | For every project (user level) | `npx skills add stevenrabulan/mattpocock-skills-addons -g` |
 | For one agent only | `npx skills add stevenrabulan/mattpocock-skills-addons -a claude-code -y` |
 | Update | `npx skills update` |
-| Remove | `npx skills remove implement-tickets silent-consent` |
+| Remove | `npx skills remove implement-tickets silent-consent yes-to-the-rest` |
 
 ## Skills
 
@@ -32,10 +32,13 @@ npx skills add stevenrabulan/mattpocock-skills-addons
 | --- | --- | --- |
 | `implement-tickets` | Works through every open `ready-for-agent` ticket unattended: one subagent per ticket runs `/implement`, then the work is checked and committed. Decisions are logged to one review-notes file. An optional `USAGE_GATE_CMD` can stop the run between tickets. | `implement`, `tdd`, `code-review`, and the `docs/agents/` issue-tracker docs from `setup-matt-pocock-skills` |
 | `silent-consent` | Switches a numbered-question session (`grilling`, `triage`, a spec interview) to silent consent: a question you don't answer is settled at the agent's recommendation, as long as you answer at least one in the round. Every round ends with a reminder, and every assumed answer is echoed. | `grilling`, or any skill that asks numbered questions with recommendations |
+| `yes-to-the-rest` | Approves the agent's recommendation on every question from its latest round that your message doesn't answer. Settles that one round only; each approval is echoed. | `grilling`, or any skill that asks questions with recommendations |
 
 `silent-consent` deliberately overrides `grilling`'s default, where a skipped question stays open. It isn't redundant with `grilling`'s "nothing left silently assumed": that line tells the agent when the session is done, and says nothing about what your silence means.
 
-Both skills set `disable-model-invocation: true`, so they run only when you type them.
+`yes-to-the-rest` is the one-round version: type it with your answers to the questions you care about, and the rest of that round goes to the recommendations. The next round asks as usual.
+
+All three skills set `disable-model-invocation: true`, so they run only when you type them.
 
 ## Scope
 
